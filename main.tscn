@@ -1,21 +1,17 @@
 [gd_scene format=3 uid="uid://mduwniyshint"]
 
 [ext_resource type="PackedScene" uid="uid://du77efliav7uo" path="res://RScarFiles/map.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cmmul027hjc46" path="res://main.gd" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://tknvwioqrrpa" path="res://RScarFiles/menu.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bnu33p5pjvyy3" path="res://Main-Character/player.tscn" id="2_h2yge"]
 
 [node name="main" type="Node2D" unique_id=324803846]
+script = ExtResource("1_lquwl")
 
 [node name="Map" parent="." unique_id=1277876450 instance=ExtResource("1_ig7tw")]
 
 [node name="Player" parent="." unique_id=98822280 instance=ExtResource("2_h2yge")]
 
-[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=121583165]
-visible = false
-position = Vector2(0, 1)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=331766536]
 
-[node name="menu" parent="Player/Camera2D2" unique_id=738637164 instance=ExtResource("2_0xm2m")]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 0.0
-offset_bottom = 0.0
+[node name="menu" parent="CanvasLayer" unique_id=1819449237 instance=ExtResource("2_0xm2m")]
