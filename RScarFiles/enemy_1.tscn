@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://by7y0shmypwxl"]
+
+[ext_resource type="Texture2D" uid="uid://c56eyt2pcgjhu" path="res://RScarFiles/slimesprite.png" id="1_vvcny"]
+[ext_resource type="Script" uid="uid://cr45khdkn0o6g" path="res://RScarFiles/enemy_1.gd" id="1_yr4df"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yr4df"]
+size = Vector2(14, 12)
+
+[node name="Enemy1" type="CharacterBody2D" unique_id=2028584580]
+collision_layer = 0
+script = ExtResource("1_yr4df")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045882828]
+texture = ExtResource("1_vvcny")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=674652108]
+shape = SubResource("RectangleShape2D_yr4df")
