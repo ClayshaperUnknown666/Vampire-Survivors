@@ -5,15 +5,11 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2g75y"]
 bg_color = Color(0, 0, 0, 0.19215687)
 
-[node name="menu" type="Control" unique_id=738637164]
+[node name="menu" type="Control" unique_id=1819449237]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -3.0
-offset_top = 1.0
-offset_right = -3.0
-offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ws4a6")
@@ -21,75 +17,102 @@ script = ExtResource("1_ws4a6")
 [node name="Panel" type="Panel" parent="." unique_id=67879447]
 visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -166.0
-offset_top = -197.0
-offset_right = 162.0
-offset_bottom = 264.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = 210.0
+offset_right = -180.0
+offset_bottom = -210.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/_edit_use_anchors_ = true
+offset_transform_scale = Vector2(0.5, 0.5)
+
+[node name="resume" type="Button" parent="Panel" unique_id=888981356]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 60.0
+offset_top = 33.0
+offset_right = -60.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "resume"
 
 [node name="restart" type="Button" parent="Panel" unique_id=1886163827]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 66.0
-offset_top = 64.0
-offset_right = -58.0
-offset_bottom = 139.0
+offset_left = 61.0
+offset_top = 88.0
+offset_right = -59.0
+offset_bottom = 119.0
 grow_horizontal = 2
 text = "restart"
 
 [node name="exit" type="Button" parent="Panel" unique_id=1077048692]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
-offset_left = 66.0
-offset_top = 319.0
-offset_right = -58.0
-offset_bottom = 390.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -67.0
+offset_right = -60.0
+offset_bottom = -16.00003
 grow_horizontal = 2
+grow_vertical = 0
 text = "EXIT
 "
 
 [node name="HSlider" type="HSlider" parent="Panel" unique_id=465013769]
-layout_mode = 0
-offset_left = 69.0
-offset_top = 235.0
-offset_right = 270.0
-offset_bottom = 264.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 82.0
+offset_top = 4.0
+offset_right = -78.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Label" type="Label" parent="Panel/HSlider" unique_id=1806327250]
-layout_mode = 0
-offset_left = -9.0
-offset_top = -62.0
-offset_right = 206.0
-offset_bottom = 53.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -30.0
+offset_right = 118.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_2g75y")
 text = "
 volume
 "
 horizontal_alignment = 1
+vertical_alignment = 2
 
 [node name="Button" type="Button" parent="." unique_id=49606501]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -10.0
-offset_top = 14.0
-offset_right = 40.21576
-offset_bottom = 68.40192
+offset_left = -22.0
+offset_top = 20.0
+offset_right = 38.0
+offset_bottom = 78.012085
 grow_horizontal = 0
 rotation = 1.5707964
 theme_override_font_sizes/font_size = 32
 text = "="
 
+[connection signal="pressed" from="Panel/resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="Panel/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="Panel/exit" to="." method="_on_exit_pressed"]
 [connection signal="value_changed" from="Panel/HSlider" to="." method="_on_h_slider_value_changed"]
