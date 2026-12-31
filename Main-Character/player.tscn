@@ -19,3 +19,10 @@ shape = SubResource("CircleShape2D_ca2o7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=14749572]
 zoom = Vector2(4, 4)
+
+[node name="HealthBar" type="ColorRect" parent="." unique_id=1683944366]
+offset_left = -8.0
+offset_top = -13.0
+offset_right = 8.0
+offset_bottom = -11.0
+color = Color(1, 0, 0.030993462, 1)
