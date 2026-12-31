@@ -18,4 +18,4 @@ texture = ExtResource("1_x0f7v")
 shape = SubResource("CircleShape2D_ca2o7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=14749572]
-zoom = Vector2(4, 4)
+zoom = Vector2(2, 2)

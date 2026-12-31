@@ -15,5 +15,12 @@ func _on_h_slider_value_changed(value: float) -> void:
 
 
 func _on_button_pressed() -> void:
+	Engine.time_scale = .05
 	$Panel.visible = true
 	$Button.visible = false
+
+
+func _on_resume_pressed() -> void:
+	Engine.time_scale = 1
+	$Panel.visible = false
+	$Button.visible = true
