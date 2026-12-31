@@ -2,15 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://du77efliav7uo" path="res://RScarFiles/map.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://tknvwioqrrpa" path="res://RScarFiles/menu.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bnu33p5pjvyy3" path="res://Main-Character/player.tscn" id="2_h2yge"]
 
 [node name="main" type="Node2D" unique_id=324803846]
 
 [node name="Map" parent="." unique_id=1277876450 instance=ExtResource("1_ig7tw")]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=121583165]
-visible = false
+[node name="Player" parent="." unique_id=98822280 instance=ExtResource("2_h2yge")]
 
-[node name="menu" parent="Camera2D" unique_id=738637164 instance=ExtResource("2_0xm2m")]
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=121583165]
+visible = false
+position = Vector2(0, 1)
+
+[node name="menu" parent="Player/Camera2D2" unique_id=738637164 instance=ExtResource("2_0xm2m")]
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 0.0
