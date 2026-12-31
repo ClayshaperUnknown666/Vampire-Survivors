@@ -7,8 +7,20 @@ var playerpos
 
 func _physics_process(_delta: float) -> void:
 
+	if health < 0:
+		die()
+		
+#placeholder damager====================
+	health = health - 10 * _delta
+	print(health)
+#====================================
+
 	var direction = global_position.direction_to(playerpos.global_position)
 	velocity = direction * speed
 	move_and_slide()
 
 	$Sprite2D.flip_h = direction.x < 0
+
+
+func die():
+	queue_free()
