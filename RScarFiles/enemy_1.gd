@@ -11,10 +11,15 @@ func _ready() -> void:
 	$ProgressBar.value = health
 
 func _physics_process(_delta: float) -> void:
-	var direction = global_position.direction_to(playerpos.global_position)
-	velocity = direction * speed
-	move_and_slide()
 	$Sprite2D.flip_h = direction.x < 0
+    
+	if distance > 8.0: # Stop within 16 pixels of the player
+		var direction = global_position.direction_to(playerpos.global_position)
+		velocity = direction * speed
+	else:
+		velocity = Vector2.ZERO
+	move_and_slide()
+
 
 func take_damage(amount: int) -> void:
 	health -= amount

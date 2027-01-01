@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bofxaf4wapukp"]
+
+[ext_resource type="Script" uid="uid://n1kcrgvwudvq" path="res://arrow.gd" id="1_2ndhl"]
+[ext_resource type="Texture2D" uid="uid://8j857ffjrbil" path="res://RScarFiles/tile_0105.png" id="2_acd0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6a6ax"]
+size = Vector2(8, 19)
+
+[node name="arrow" type="CharacterBody2D" unique_id=988912945]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_2ndhl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755890432]
+texture = ExtResource("2_acd0x")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=122809941]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1606453770]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_6a6ax")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1076420297]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
