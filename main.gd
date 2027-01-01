@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var Mplayer: CharacterBody2D = $Player
 var enemytypeindex = 0
+@export var est = 3.0
 const ENEMY_1 = preload("uid://by7y0shmypwxl")
 const ARCHER_ENEMY = preload("uid://cik2r22ontgll")
 
@@ -12,7 +13,7 @@ func _ready():
 
 
 func enemyspawntimer():
-	await get_tree().create_timer(3).timeout
+	await get_tree().create_timer(est).timeout
 	addEnemy(randi_range(45, 90), Mplayer, enemy_type_selecter(enemytypeindex))
 	enemyspawntimer()
 	

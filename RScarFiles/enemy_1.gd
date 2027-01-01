@@ -32,3 +32,7 @@ func take_damage(amount: int) -> void:
 
 func die():
 	queue_free()
+
+
+func _on_hurtbox_body_entered(body: Node2D) -> void:
+	body.take_damage(damage)
