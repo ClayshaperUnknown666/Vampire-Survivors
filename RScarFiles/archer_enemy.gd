@@ -7,7 +7,7 @@ var speed
 var playerpos
 var cornerpickerx = 100
 var cornerpickery = 100
-var switch : bool
+var target: Node2D #Zone dotor baigaa player
 
 func _ready() -> void:
 	change_pos()
@@ -32,6 +32,7 @@ func die():
 
 func take_damage(amount: int) -> void:
 	health -= amount
+	Sfx.play("enemy_hit")
 	$ProgressBar.value = max(health, 0)
 	if health <= 0:
 		die()
@@ -43,16 +44,22 @@ func change_pos():
 	change_pos()
 
 func _on_shootzone_body_entered(body: Node2D) -> void:
-	switch = 1
-	shoot_arrow(body)
+	target = body
+	if $ShootTimer.is_stopped():
+		shoot_arrow()
+		$ShootTimer.start()
 
-func _on_shootzone_body_exited(body: Node2D) -> void:
-	switch = 0
+func _on_shootzone_body_exited(_body: Node2D) -> void:
+	target = null
 
-func shoot_arrow(pos):
-	while switch:
-		var arrow = ARROW.instantiate()
-		arrow.global_position = $".".global_position
-		arrow.p_pos = pos.global_position
-		get_tree().current_scene.add_child.call_deferred(arrow)
-		await get_tree().create_timer(2.5).timeout
+func _on_shoot_timer_timeout() -> void:
+	if target == null:
+		$ShootTimer.stop()
+		return
+	shoot_arrow()
+
+func shoot_arrow() -> void:
+	var arrow = ARROW.instantiate()
+	arrow.global_position = global_position
+	arrow.p_pos = target.global_position
+	get_tree().current_scene.add_child.call_deferred(arrow)

@@ -25,6 +25,7 @@ func _shoot(target: Node2D) -> void:
 	shot.direction = (target.global_position - global_position).normalized()
 	shot.speed = projectile_speed
 	shot.damage = damage
+	Sfx.play("player_attack")
 		
 func _nearest_enemy() -> Node2D:
 	var best: Node2D = null

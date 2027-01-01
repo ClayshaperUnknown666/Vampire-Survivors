@@ -5,6 +5,7 @@ var enemytypeindex = 0
 @export var est = 3.0
 const ENEMY_1 = preload("uid://by7y0shmypwxl")
 const ARCHER_ENEMY = preload("uid://cik2r22ontgll")
+const MAP_RECT = Rect2(-790, -790, 1580, 1580) #Enemy garch boloh talbai
 
 
 func _ready():
@@ -29,10 +30,17 @@ func enemy_type_selecter(en):
 	
 
 
+func random_spawn_pos(center: Vector2) -> Vector2: #Player-ees 250-400 pixel zaid, map dotor
+	for i in 30:
+		var pos = center + Vector2.from_angle(randf() * TAU) * randf_range(250, 400)
+		if MAP_RECT.has_point(pos):
+			return pos
+	return center + center.direction_to(Vector2.ZERO) * 250
+
+
 func addEnemy(fspeed, fplayer, enemytype):
 	var enemy = enemytype.instantiate()
-	enemy.global_position.x = fplayer.global_position.x - randi_range(-300, 400)
-	enemy.global_position.y = fplayer.global_position.y - randi_range(-300, 400)
+	enemy.global_position = random_spawn_pos(fplayer.global_position)
 	
 	enemy.speed = fspeed
 	enemy.playerpos = fplayer

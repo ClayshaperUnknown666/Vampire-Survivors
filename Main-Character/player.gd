@@ -8,6 +8,7 @@ var health: int #Odoogiin ami
 var safe_time: float = 0.0 #Tsohiulaagui uyd uldsen hugatsaa
 
 @onready var health_bar: ColorRect = $HealthBar #Ulaan zurwas
+@onready var footsteps: AudioStreamPlayer = $Footsteps #Alhaanii duu
 @onready var sprite: Sprite2D = $Sprite2D #Sprite2D node iig olj, sprite nereer hadgalna
 
 func _ready() -> void: #Togloom ehelhd neg udaa ajillana
@@ -29,8 +30,9 @@ func _physics_process(delta: float) -> void: #Secondud 60 udaa automataar ajilla
 	if direction.x != 0:
 		sprite.flip_h = direction.x < 0 #Zuun tiish bol zurgiig erguulne
 		
-	if direction.y != 0:
-		sprite.flip_h = direction.y < 0 #Baruun tiish bol zurgiig erguulne
+	var walking := direction != Vector2.ZERO and health > 0 and Engine.time_scale == 1 #Menu neelttei, uhsen uyd duugui
+	if walking != footsteps.playing:
+		footsteps.playing = walking
 		
 	safe_time = max(safe_time - delta, 0.0)
 	check_enemy_hit()
@@ -49,6 +51,7 @@ func take_damage(amount: int) -> void:
 				return
 		health -= amount
 		safe_time = 0.5
+		Sfx.play("game_over" if health <= 0 else "punch_hit")
 		
 func die() -> void:
 	self.visible = false

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bsmi2aj8x5ebx" path="res://Main-Character/player.gd" id="1_3n52v"]
 [ext_resource type="Texture2D" uid="uid://cxownbcboiikq" path="res://Main-Character/tile_0084.png" id="1_x0f7v"]
 [ext_resource type="PackedScene" uid="uid://rslce22g4qxb" path="res://Main-Character/weapon.tscn" id="3_f3sje"]
+[ext_resource type="Script" uid="uid://bm5o45ibw8vpo" path="res://Main-Character/camera.gd" id="4_camera"]
+[ext_resource type="AudioStream" path="res://Sounds/footsteps_concrete_run.ogg" id="5_steps"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ca2o7"]
 radius = 6.0
@@ -10,6 +12,7 @@ radius = 6.0
 [node name="Player" type="CharacterBody2D" unique_id=98822280]
 texture_filter = 1
 position = Vector2(0, -1)
+collision_mask = 5
 script = ExtResource("1_3n52v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1905956766]
@@ -24,6 +27,7 @@ limit_left = -810
 limit_top = -810
 limit_right = 810
 limit_bottom = 810
+script = ExtResource("4_camera")
 
 [node name="HealthBar" type="ColorRect" parent="." unique_id=1683944366]
 offset_left = -8.0
@@ -32,6 +36,8 @@ offset_right = 8.0
 offset_bottom = -11.0
 color = Color(1, 0, 0.030993462, 1)
 
-[node name="Weapon" parent="." unique_id=134715525 instance=ExtResource("3_f3sje")]
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_steps")
+volume_db = -10.0
 
-[node name="Weapon2" parent="." unique_id=752830553 instance=ExtResource("3_f3sje")]
+[node name="Weapon" parent="." unique_id=134715525 instance=ExtResource("3_f3sje")]

@@ -15,7 +15,7 @@ func _physics_process(_delta: float) -> void:
 	var direction = global_position.direction_to(playerpos.global_position)
 	velocity = direction * speed
 	var distance = global_position.distance_to(playerpos.global_position)
-	if distance > 8.0: # Stop within 16 pixels of the player
+	if distance > 8.0:
 		velocity = direction * speed
 	else:
 		velocity = Vector2.ZERO
@@ -26,6 +26,7 @@ func _physics_process(_delta: float) -> void:
 
 func take_damage(amount: int) -> void:
 	health -= amount
+	Sfx.play("enemy_hit")
 	$ProgressBar.value = max(health, 0)
 	if health <= 0:
 		die()

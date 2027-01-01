@@ -39,5 +39,9 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="shootzone" unique_id=480600711]
 shape = SubResource("CircleShape2D_rqrgu")
 
+[node name="ShootTimer" type="Timer" parent="."]
+wait_time = 2.5
+
 [connection signal="body_entered" from="shootzone" to="." method="_on_shootzone_body_entered"]
 [connection signal="body_exited" from="shootzone" to="." method="_on_shootzone_body_exited"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
