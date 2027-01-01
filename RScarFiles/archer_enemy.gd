@@ -11,13 +11,11 @@ var switch : bool
 
 func _ready() -> void:
 	change_pos()
+	add_to_group("enemy")
+	$ProgressBar.max_value = health
+	$ProgressBar.value = health
 
 func _physics_process(delta: float) -> void:
-	
-	
-	$ProgressBar.value = health
-	if health < 0:
-		die()
 		
 #	health = health - 20 * delta
 
@@ -26,9 +24,17 @@ func _physics_process(delta: float) -> void:
 	var direction = global_position.direction_to(target_pos) if global_position.distance_to(target_pos) > 8.0 else Vector2.ZERO
 	velocity = direction * (speed + 20)
 	move_and_slide()
+	$Sprite2D.flip_h = direction.x < 0
+	
 
 func die():
 	queue_free()
+
+func take_damage(amount: int) -> void:
+	health -= amount
+	$ProgressBar.value = max(health, 0)
+	if health <= 0:
+		die()
 
 func change_pos():
 	cornerpickerx = (cornerpickerx - randi_range(0, 30))* [-1, 1].pick_random()
