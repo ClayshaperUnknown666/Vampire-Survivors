@@ -1,5 +1,6 @@
 extends CharacterBody2D #CharacterBody2D turliin node iig udirdana
 
+@export var hit_distance: float = 14.0
 @export var speed: float = 100 #Hurd, @export Inspector deerees uurchluh bolomj ugnu
 @export var max_health: int = 100 #Niit tsus
 
@@ -12,6 +13,13 @@ var safe_time: float = 0.0 #Tsohiulaagui uyd uldsen hugatsaa
 func _ready() -> void: #Togloom ehelhd neg udaa ajillana
 	health = max_health
 	add_to_group("player")
+	
+	var bar_bg := ColorRect.new()
+	bar_bg.color = Color(0.1, 0.1, 0.1)
+	bar_bg.position = health_bar.position - Vector2(1, 1)
+	bar_bg.size = Vector2(18, 4)
+	add_child(bar_bg)
+	move_child(bar_bg, health_bar.get_index())
 
 func _physics_process(delta: float) -> void: #Secondud 60 udaa automataar ajillana
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down") #WASD eer chigluuleh
@@ -25,21 +33,22 @@ func _physics_process(delta: float) -> void: #Secondud 60 udaa automataar ajilla
 		sprite.flip_h = direction.y < 0 #Baruun tiish bol zurgiig erguulne
 		
 	safe_time = max(safe_time - delta, 0.0)
-	
-	if Input.is_action_just_pressed("ui_accept"):
-		take_damage(10)
-
-	
-func take_damage(amount: int) -> void: #Daisan uuniig duudna
-	if safe_time > 0 or health <= 0:
-		return
-
-	health = max(health - amount, 0)
-	safe_time = 0.5
-	health_bar.size.x = 16.0 * health / max_health
-	
-	if health == 0:
+	check_enemy_hit()
+	health_bar.size.x = 16.0 * max(health, 0) / max_health
+	if health <= 0:
 		die()
+	
+func check_enemy_hit() -> void:
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		if global_position.distance_to(enemy.global_position) <= hit_distance:
+			take_damage(enemy.damage)
+			return
+
+func take_damage(amount: int) -> void:
+		if safe_time > 0 or health <= 0:
+				return
+		health -= amount
+		safe_time = 0.5
 		
 func die() -> void:
 	get_tree().reload_current_scene.call_deferred()
