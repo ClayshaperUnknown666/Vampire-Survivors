@@ -42,4 +42,6 @@ func take_damage(amount: int) -> void: #Daisan uuniig duudna
 		die()
 		
 func die() -> void:
-	get_tree().reload_current_scene.call_deferred()
+	self.visible = false
+	Engine.time_scale = .05
+	$"../CanvasLayer/deathScreen".visible = true

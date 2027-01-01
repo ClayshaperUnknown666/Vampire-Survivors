@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cmmul027hjc46" path="res://main.gd" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://tknvwioqrrpa" path="res://RScarFiles/menu.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bnu33p5pjvyy3" path="res://Main-Character/player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dj2fwbh0nlpuw" path="res://RScarFiles/death_screen.tscn" id="5_lquwl"]
 
 [node name="main" type="Node2D" unique_id=324803846]
 script = ExtResource("1_lquwl")
@@ -15,3 +16,6 @@ script = ExtResource("1_lquwl")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=331766536]
 
 [node name="menu" parent="CanvasLayer" unique_id=1819449237 instance=ExtResource("2_0xm2m")]
+
+[node name="deathScreen" parent="CanvasLayer" unique_id=222622520 instance=ExtResource("5_lquwl")]
+visible = false
