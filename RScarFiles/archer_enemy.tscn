@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cik2r22ontgll"]
+
+[ext_resource type="Script" uid="uid://l4sesi4wy6pw" path="res://RScarFiles/archer_enemy.gd" id="1_3urd8"]
+[ext_resource type="Texture2D" uid="uid://du3ytplawys0" path="res://RScarFiles/tile_0111.png" id="2_3urd8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yr4df"]
+size = Vector2(12, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rqrgu"]
+radius = 150.0
+
+[node name="ArcherEnemy" type="CharacterBody2D" unique_id=2028584580]
+collision_layer = 2
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_3urd8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045882828]
+position = Vector2(-1.1920929e-07, -3.5527137e-15)
+scale = Vector2(0.74999994, 0.74999994)
+texture = ExtResource("2_3urd8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=674652108]
+shape = SubResource("RectangleShape2D_yr4df")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=878419276]
+modulate = Color(0.827451, 0, 0, 1)
+offset_left = -8.0
+offset_top = -10.000001
+offset_right = 151.99998
+offset_bottom = 17.0
+scale = Vector2(0.1, 0.1)
+value = 50.0
+show_percentage = false
+
+[node name="shootzone" type="Area2D" parent="." unique_id=1899788467]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shootzone" unique_id=480600711]
+shape = SubResource("CircleShape2D_rqrgu")
+
+[connection signal="body_entered" from="shootzone" to="." method="_on_shootzone_body_entered"]
+[connection signal="body_exited" from="shootzone" to="." method="_on_shootzone_body_exited"]

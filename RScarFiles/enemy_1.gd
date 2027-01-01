@@ -11,15 +11,16 @@ func _physics_process(_delta: float) -> void:
 		die()
 		
 #placeholder damager====================
-	health = health - 10 * _delta
-	print(health)
+#	health = health - 10 * _delta
 #====================================
-
-	var direction = global_position.direction_to(playerpos.global_position)
-	velocity = direction * speed
+	var distance = global_position.distance_to(playerpos.global_position)
+	if distance > 8.0: # Stop within 16 pixels of the player
+		var direction = global_position.direction_to(playerpos.global_position)
+		velocity = direction * speed
+	else:
+		velocity = Vector2.ZERO
 	move_and_slide()
 
-	$Sprite2D.flip_h = direction.x < 0
 
 
 func die():
