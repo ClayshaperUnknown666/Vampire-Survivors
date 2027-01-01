@@ -6,7 +6,7 @@ var speed
 var playerpos
 
 func _physics_process(_delta: float) -> void:
-
+	$ProgressBar.value = health
 	if health < 0:
 		die()
 		

@@ -16,3 +16,13 @@ texture = ExtResource("1_vvcny")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=674652108]
 shape = SubResource("RectangleShape2D_yr4df")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=878419276]
+modulate = Color(0.827451, 0, 0, 1)
+offset_left = -8.0
+offset_top = -10.000001
+offset_right = 151.99998
+offset_bottom = 17.0
+scale = Vector2(0.1, 0.1)
+value = 50.0
+show_percentage = false

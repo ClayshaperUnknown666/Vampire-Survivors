@@ -22,4 +22,4 @@ func addEnemy(fspeed, fplayer):
 	
 	enemy.speed = fspeed
 	enemy.playerpos = fplayer
-	add_child(enemy)
+	add_child(enemy, true)
