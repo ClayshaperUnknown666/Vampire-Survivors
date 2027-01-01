@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dj2fwbh0nlpuw"]
+
+[ext_resource type="Script" uid="uid://bw7eh6qhsxttr" path="res://RScarFiles/death_screen.gd" id="1_dvygu"]
+
+[node name="deathScreen" type="Control" unique_id=222622520]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dvygu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1942990064]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24017784, 3.233785e-07, 0.026914349, 0.54509807)
+
+[node name="Label" type="Label" parent="." unique_id=575540849]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -78.26099
+offset_top = 200.0
+offset_right = 78.26074
+offset_bottom = 275.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 32
+text = "UHSEN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1109194304]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -99.0
+offset_top = -37.0
+offset_right = 99.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "RETRY"
+
+[node name="Button2" type="Button" parent="." unique_id=1213315966]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -99.0
+offset_top = 69.0
+offset_right = 99.0
+offset_bottom = 143.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "EXIT"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
