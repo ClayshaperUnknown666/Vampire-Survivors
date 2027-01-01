@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bsmi2aj8x5ebx" path="res://Main-Character/player.gd" id="1_3n52v"]
 [ext_resource type="Texture2D" uid="uid://cxownbcboiikq" path="res://Main-Character/tile_0084.png" id="1_x0f7v"]
+[ext_resource type="PackedScene" uid="uid://rslce22g4qxb" path="res://Main-Character/weapon.tscn" id="3_weapn"]
+[ext_resource type="PackedScene" uid="uid://rslce22g4qxb" path="res://Main-Character/weapon.tscn" id="3_f3sje"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ca2o7"]
 radius = 6.0
@@ -26,3 +28,7 @@ offset_top = -13.0
 offset_right = 8.0
 offset_bottom = -11.0
 color = Color(1, 0, 0.030993462, 1)
+
+[node name="Weapon" parent="." unique_id=134715525 instance=ExtResource("3_f3sje")]
+
+[node name="Weapon" parent="." instance=ExtResource("3_weapn")]
