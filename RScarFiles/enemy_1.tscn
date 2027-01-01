@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yr4df"]
 size = Vector2(14, 12)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3r2yj"]
+size = Vector2(20, 18)
+
 [node name="Enemy1" type="CharacterBody2D" unique_id=2028584580]
 collision_layer = 2
 collision_mask = 2
@@ -27,3 +30,11 @@ offset_bottom = 17.0
 scale = Vector2(0.1, 0.1)
 value = 50.0
 show_percentage = false
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=2014331525]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1025536029]
+shape = SubResource("RectangleShape2D_3r2yj")
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
