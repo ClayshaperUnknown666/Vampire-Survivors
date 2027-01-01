@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c6frbqv3sux03"]
+
+[ext_resource type="Script" uid="uid://c2wodclkbyvmh" path="res://Main-Character/projectile.gd" id="1_ybape"]
+[ext_resource type="Texture2D" path="res://Main-Character/magic_bolt.png" id="2_82wdt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qrv6n"]
+radius = 3.0
+
+[node name="Projectile" type="Area2D" unique_id=160580761]
+script = ExtResource("1_ybape")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=102095091]
+shape = SubResource("CircleShape2D_qrv6n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2124497267]
+texture = ExtResource("2_82wdt")
