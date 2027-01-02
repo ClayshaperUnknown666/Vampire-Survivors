@@ -1,6 +1,5 @@
 extends Control
 
-
 func _on_button_pressed() -> void:
 	Sfx.play("menu_select")
 	Engine.time_scale = 1

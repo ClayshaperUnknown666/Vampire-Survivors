@@ -8,6 +8,7 @@
 
 [node name="main" type="Node2D" unique_id=324803846]
 script = ExtResource("1_lquwl")
+est = 0.075
 
 [node name="Map" parent="." unique_id=1277876450 instance=ExtResource("1_ig7tw")]
 

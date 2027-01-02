@@ -16,8 +16,6 @@ func _ready() -> void:
 	$ProgressBar.value = health
 
 func _physics_process(delta: float) -> void:
-		
-#	health = health - 20 * delta
 
 	var target_pos = Vector2(playerpos.global_position.x - cornerpickerx,
 		playerpos.global_position.y - cornerpickery)

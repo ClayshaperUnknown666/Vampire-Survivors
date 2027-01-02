@@ -1,4 +1,16 @@
 extends Control
+class_name MENU
+
+static var paused: bool = false
+
+func _input(event: InputEvent) -> void:
+	
+	if event.is_action_pressed("pause") && paused == false:
+		_on_button_pressed()
+	elif event.is_action_pressed("pause") && paused:
+		_on_resume_pressed()
+	elif event.is_action_pressed("r") && paused:
+		_on_restart_pressed()
 
 func _ready() -> void:
 	var bus = AudioServer.get_bus_index("Master")
@@ -20,6 +32,7 @@ func _on_h_slider_value_changed(value: float) -> void:
 	
 
 func _on_button_pressed() -> void:
+	paused = true
 	Sfx.play("menu_select")
 	Engine.time_scale = .05
 	$Panel.visible = true
@@ -31,3 +44,4 @@ func _on_resume_pressed() -> void:
 	Engine.time_scale = 1
 	$Panel.visible = false
 	$Button.visible = true
+	paused = false

@@ -55,5 +55,6 @@ func take_damage(amount: int) -> void:
 		
 func die() -> void:
 	self.visible = false
+	MENU.paused = true
 	Engine.time_scale = .05
 	$"../CanvasLayer/deathScreen".visible = true

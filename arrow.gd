@@ -3,6 +3,8 @@ var speed = 120;
 var damage = 5
 var p_pos
 var direction : Vector2
+
+
 func _ready() -> void:
 	direction = global_position.direction_to(p_pos)
 	rotation = direction.angle() + PI / 2
